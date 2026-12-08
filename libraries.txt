@@ -1,4 +1,3 @@
-# tinkercad Library List
-# https://docs.arduino.cc/libraries/liquidcrystal
-# Automatically added based on includes:
-LiquidCrystal
+Adafruit GFX Library
+Adafruit SSD1306
+PubSubClient

@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Distance Analyzer Dashboard</title>
   <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -41,7 +42,6 @@
       <p>Real‑time distance, motion, and system state visualization.</p>
     </section>
 
-
     <!-- DATA CARDS -->
     <div class="grid">
       <div class="card">
@@ -58,11 +58,35 @@
         <h3>System State</h3>
         <div id="stateVal" class="value">--</div>
       </div>
+
+      <div class="card">
+        <h3>Risk Zone</h3>
+        <div id="zoneVal" class="value">--</div>
+      </div>
+
+      <div class="card">
+        <h3>Exposures</h3>
+        <div id="totalVal" class="value">0</div>
+        <p class="sub">High <span id="highVal">0</span> · Warning <span id="warningVal">0</span> · Safe <span id="safeVal">0</span></p>
+      </div>
+
+      <div class="card">
+        <h3>Risk Score</h3>
+        <div id="scoreVal" class="value">0</div>
+        <p class="sub">Runtime <span id="uptimeVal">--</span></p>
+      </div>
     </div>
+
     <!-- LIVE CHART -->
     <div class="card">
       <h2>Live Distance Chart</h2>
       <canvas id="distanceChart" height="120"></canvas>
+    </div>
+
+    <!-- DEVICE EVENTS -->
+    <div class="card">
+      <h2>Event Log</h2>
+      <ul id="eventLog" class="event-log"></ul>
     </div>
 
   </main>
@@ -89,9 +113,11 @@
     </div>
   </div>
 
+  <!-- Scripts: the MQTT library and dashboard-mqtt.js must come before app.js and chart.js -->
+  <script src="https://unpkg.com/mqtt@5/dist/mqtt.min.js"></script>
+  <script src="dashboard-mqtt.js"></script>
   <script src="app.js"></script>
   <script src="chart.js"></script>
 
 </body>
 </html>
-

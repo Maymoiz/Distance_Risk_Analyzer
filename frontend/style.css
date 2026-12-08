@@ -178,10 +178,17 @@ main {
 }
 
 .value {
-  font-size: 2.6rem;
+  font-size: clamp(1.8rem, 2.2vw + 1rem, 2.4rem);
   font-weight: 700;
+  line-height: 1.15;
   color: var(--accent);
   text-shadow: 0 0 12px rgba(168,85,247,0.4);
+  overflow-wrap: anywhere;   /* long words wrap instead of spilling out */
+}
+
+/* Cards that show words, not numbers, get a smaller size */
+#stateVal, #zoneVal, #pirVal {
+  font-size: clamp(1.2rem, 1.2vw + 0.8rem, 1.7rem);
 }
 
 /* ---------------------------------------------------------
@@ -189,10 +196,15 @@ main {
 --------------------------------------------------------- */
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
   gap: 24px;
+  margin-bottom: 24px;
 }
 
+.grid .card {
+  margin-bottom: 0;
+  min-width: 0;
+}
 /* ---------------------------------------------------------
    DRAWER (History)
 --------------------------------------------------------- */
@@ -307,10 +319,34 @@ main {
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* Status badge (colours chosen to read on the gradient navbar) */
+.nav-actions { display: flex; align-items: center; gap: 8px; }
+.status-badge { font-size: .85rem; font-weight: 600; white-space: nowrap; margin-right: 6px; }
+.status-badge.online     { color: #86efac; }
+.status-badge.connecting,
+.status-badge.waiting    { color: #fde68a; }
+.status-badge.offline    { color: #fecaca; }
+
+/* Zone and state colours */
+body[data-zone="high"]  #zoneVal, body[data-zone="high"]  #distanceVal { color: #ef4444; }
+body[data-zone="warn"]  #zoneVal, body[data-zone="warn"]  #distanceVal { color: #f59e0b; }
+body[data-zone="safe"]  #zoneVal, body[data-zone="safe"]  #distanceVal { color: #22c55e; }
+body[data-state="emergency"] #stateVal { color: #ef4444; font-weight: 700; }
+
+/* Event log and small text */
+.event-log { list-style: none; max-height: 220px; overflow-y: auto; }
+.event-log li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--card-border);
+  color: var(--text-muted);
+  font-size: .9rem;
+}
+.card .sub { opacity: .7; font-size: .85rem; }
+
 /* ---------------------------------------------------------
    MOBILE RESPONSIVE
 --------------------------------------------------------- */
-@media (max-width: 768px) {
+@media (max-width: 980px) {
   .sidebar {
     display: none;
   }
@@ -325,10 +361,15 @@ main {
   }
 
   .hero h1 {
-    font-size: 1.8rem;
+    font-size: 1rem;
   }
 
   .value {
     font-size: 2rem;
   }
+
+  nav .brand { font-size: 1.05rem; }
+  .status-badge { font-size: .7rem; margin-right: 0; }
+  nav button { padding: 6px 10px; }
 }
+
