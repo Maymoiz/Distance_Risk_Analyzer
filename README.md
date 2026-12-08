@@ -4,8 +4,8 @@ A real-time proximity and exposure monitor built on an **ESP32**. It measures di
 
 **▶ Live simulation:** [Open in Wokwi](https://wokwi.com/projects/463674829541635073)
 
-<!-- Add a screenshot or GIF of the simulation here:
-![Distance Risk Analyzer running in Wokwi](docs/screenshot.png) -->
+
+![Distance Risk Analyzer running in Wokwi](image.png) -->
 
 This is a **simulation project** (runs in Wokwi, no physical hardware needed). It demonstrates how distance-based risk detection works in settings like health-safety zones, industrial spaces and crowd monitoring. It is not a certified safety device.
 
@@ -123,12 +123,12 @@ The Wi-Fi and MQTT code is non-blocking, so the monitor keeps working on its own
 
 ## Roadmap
 
-- [x] Web dashboard showing live distance, zone and exposure log
+- [ ] Web dashboard showing live distance, zone and exposure log
 - [ ] Live distance chart on the dashboard
 - [ ] Remote emergency acknowledgement from the dashboard
 - [ ] Persisting the exposure log across restarts
 
 ## Author
 
-**Moisha Ndlovu**: Frontend Developer • Data Science & Analytics Student • AI Learning Tools Builder
+**Moisha Ndlovu**: Frontend Developer • Data Science & Analytics Student • AI Learning Tools Builder  • Pentesting
 Pretoria, South Africa
